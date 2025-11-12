@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contato</title> 
+  <link rel="stylesheet" href="contato.css" /> 
+  <link rel="shortcut icon" href="imagens/favicon_icon.png" type="image/png" />
+</head>
+
+<body>
+  <!-- Cabeçalho da página -->
+  <header>
+    <nav>
+      <!-- Logo clicável -->
+      <div class="logo">
+        <a href="index.html" title="Home">
+          <img src="imagens/logo-icon.png" alt="Logo do Portfólio" />
+        </a>
+      </div>
+
+      <!-- Botão do menu mobile (aparece só no celular) -->
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Ícone hambúrguer -->
+
+      <!-- Menu principal -->
+      <ul id="menu" class="menu">
+        <li><a href="sobre-mim.html">Sobre mim</a></li>
+        <li><a href="formacao.html">Formação</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal da página -->
+  <main class="contato">
+    <!-- Título da página -->
+    <h1>Entre em Contato</h1>
+
+    <!-- Formulário de contato -->
+    <form class="form-contato" action="#" method="POST">
+      <!-- Campo para o nome -->
+      <div class="grupo-form">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+
+      <!-- Campo para o e-mail -->
+      <div class="grupo-form">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <!-- Campo para o assunto -->
+      <div class="grupo-form">
+        <label for="assunto">Assunto</label>
+        <input type="text" id="assunto" name="assunto" required />
+      </div>
+
+      <!-- Campo para a mensagem -->
+      <div class="grupo-form">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" required></textarea>
+      </div>
+
+      <!-- Botão de enviar -->
+      <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+    </form>
+
+    <!-- Seção com outras formas de contato -->
+    <div class="info-contato">
+      <h2>Outras formas de contato:</h2>
+      <!-- Links para redes sociais -->
+      <div class="redes-sociais">
+        <a href="mailto:isadora.damaris@hotmail.com" class="rede-social">
+          <img src="imagens/icon-email.png" alt="Enviar e-mail" class="icone-rede" />
+        </a>
+
+        <a href="https://wa.me/5533984221900?text=Olá,%20te%20encontrei%20pelo%20site!" class="rede-social" target="_blank">
+          <img src="imagens/icon-whatsapp.png" alt="WhatsApp" class="icone-rede" />
+        </a>
+
+        <a href="https://www.linkedin.com/in/isadora-almeida-a75ba2338" class="rede-social" target="_blank">
+          <img src="imagens/icon-linkdin.png" alt="LinkedIn" class="icone-rede" />
+        </a>
+
+        <a href="https://github.com/Isa-hub-cat" class="rede-social" target="_blank">
+          <img src="imagens/icon-github.png" alt="GitHub" class="icone-rede" />
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé da página -->
+  <footer>
+    <div class="direitos">
+      <p>Isadora Damaris © 2025 - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript para o menu mobile -->
+  <script>
+    // Pega o botão do menu e a lista de itens
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.querySelector('nav ul');
+
+    // Quando clicar no botão...
+    menuToggle.addEventListener('click', () => {
+      // Alterna a classe 'ativo' no menu (abre/fecha)
+      menu.classList.toggle('ativo');
+    });
+  </script>
+  
+</body>
+</html>

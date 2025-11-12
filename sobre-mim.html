@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mim</title>
+  <link rel="stylesheet" href="sobre-mim.css">
+  <link rel="shortcut icon" href="imagens/favicon_icon.png" type="image/png">
+</head>
+
+<body>
+  <!-- Cabeçalho do site -->
+  <header>
+    <nav>
+      <!-- Logo clicável -->
+      <div class="logo">
+        <a href="index.html" title="Home">
+          <img src="imagens/logo-icon.png" alt="Logo do Portfólio">
+        </a>
+      </div>
+
+      <!-- Menu principal -->
+      <ul id="menu">
+        <li><a href="sobre-mim.html">Sobre mim</a></li>
+        <li><a href="formacao.html">Formação</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+
+      <!-- Botão do menu mobile (aparece só no celular) -->
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Ícone hambúrguer -->
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal da página -->
+  <main>
+    <section class="sobre-container">
+      <!-- Título da seção -->
+      <header class="titulo-section">
+        <h1>Isadora Almeida</h1>
+        <p>Estudante, Minas Gerais - Brasil</p>
+      </header>
+
+      <!-- Conteúdo dividido em imagem e texto -->
+      <div class="conteudo-sobre">
+        <!-- Container da foto -->
+        <div class="imagem-sobre">
+          <img src="imagens/minha-foto.jpg" alt="Foto da Isadora">
+        </div>
+
+        <!-- Texto sobre você -->
+        <div class="texto-sobre">
+          <p>Olá, eu sou a Isa!</p>
+          <p>Ainda estou no início da minha jornada de desenvolvimento, estudando e testando tudo, com a cabeça cheia de ideias. Aprender programação tem sido uma mistura de desafio e alegria, e cada pequeno sucesso me incentiva a continuar nessa área.</p>
+         
+          <p>Também trabalho como designer gráfico freelancer, criando logotipos e identidades visuais para pequenos projetos. É aqui que coloco minha criatividade em prática e me concentro na essência de cada cliente.</p>
+          
+          <p>Além de assuntos digitais, sou apaixonada por histórias. Amo livros, especialmente romances de fantasia e policiais, e também escrevo quando a inspiração surge: poemas, cenas isoladas, fragmentos de mundos que imaginei. Amo animais e passar tempo com meu cachorro Nikko sempre alegra meu dia. Também sonho em viajar mais e descobrir lugares que me inspirem com novas ideias.</p>
+          
+          <p>Ainda não alcancei todos os meus objetivos, mas estou progredindo e ansiosa para aprender e crescer na minha carreira.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé simples -->
+  <footer>
+    <div class="direitos">
+      <p>Isadora Damaris © 2025 - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript para o menu mobile -->
+  <script>
+     // Pega o botão do menu e a lista de itens
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.querySelector('nav ul');
+
+    // Abre/fecha o menu quando clica no ícone
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('ativo');
+    });
+  </script>
+</body>
+</html>

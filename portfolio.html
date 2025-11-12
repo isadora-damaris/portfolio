@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br"> 
+<head>
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <title>Portfólio</title> 
+  <link rel="stylesheet" href="portfolio.css" /> 
+  <link rel="shortcut icon" href="imagens/favicon_icon.png" type="image/png" /> 
+</head>
+
+<body>
+
+<!-- Cabeçalho do site -->
+<header>
+  <nav>
+    <div class="logo">
+      <a href="index.html" title="Home">
+        <img src="imagens/logo-icon.png" alt="Logo do Portfólio" /> <!-- Logo clicável -->
+      </a>
+    </div>
+    
+    <!-- Menu principal -->
+    <ul id="menu">
+      <li><a href="sobre-mim.html">Sobre mim</a></li>
+      <li><a href="formacao.html">Formação</a></li>
+      <li><a href="portfolio.html">Portfólio</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    
+    <!-- Botão do menu mobile (aparece só no celular) -->
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Ícone hambúrguer -->
+  </nav>
+</header>
+
+<!-- Conteúdo principal da página -->
+<main class="conteudo-principal">
+  
+  <!-- Seção de projetos -->
+  <section class="projetos">
+    <div class="container"> <!-- "container" é comum pra centralizar o conteúdo -->
+      <div class="secao-titulo">
+        <h2>Meus Projetos Recentes</h2>
+        <p class="secao-descricao">
+          Trabalhos desenvolvidos durante meu curso e projetos pessoais
+        </p>
+      </div>
+
+      <!-- Grid de cards de projetos -->
+      <div class="projetos-grid">
+        
+        <!-- Card individual do projeto 1 -->
+         <article class="projeto-card">
+          <a href="https://github.com/Isa-hub-cat/exercicios-python" target="_blank" class="projeto-link">
+            <div class="projeto-imagem">
+              <img src="imagens/card-1.png" alt="Organizador de Loja" />
+            </div>
+            <div class="projeto-info">
+              <h3>Organizador de Loja</h3>
+              <p>Sistema em Python para gestão de produtos.</p>
+              <!-- Tags de tecnologias usadas -->
+               <div class="projeto-detalhes">
+                <span class="detalhe-item"><i class="fas fa-code"></i> Python</span>
+                <span class="detalhe-item"><i class="fas fa-layer-group"></i> Sistema</span>
+              </div>
+            </div>
+          </a>
+        </article>
+        
+        <!-- Card individual do projeto 2 -->
+         <article class="projeto-card">
+          <a href="https://github.com/Isa-hub-cat/meu-blog-html" target="_blank" class="projeto-link">
+            <div class="projeto-imagem">
+              <img src="imagens/card-2.png" alt="Blog Pessoal" />
+            </div>
+            <div class="projeto-info">
+              <h3>Blog Pessoal</h3>
+              <p>Página desenvolvida com HTML/CSS.</p>
+              <div class="projeto-detalhes">
+                <span class="detalhe-item"><i class="fab fa-html5"></i> HTML/CSS</span>
+                <span class="detalhe-item"><i class="fas fa-mobile-alt"></i> Responsivo</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de habilidades -->
+  <section class="habilidades">
+    <div class="container">
+      <div class="secao-titulo">
+        <h2>Minhas Habilidades</h2>
+        <p class="secao-descricao">Conhecimentos técnicos que venho desenvolvendo</p>
+      </div>
+
+      <!-- Lista organizada por categorias -->
+      <div class="habilidades-lista">
+        
+        <!-- Categoria 1 -->
+        <div class="habilidade-categoria">
+          <h3><i class="fas fa-code"></i> Desenvolvimento</h3>
+          <ul>
+            <li>Python</li>
+            <li>HTML/CSS</li>
+            <li>JavaScript (Básico)</li>
+          </ul>
+        </div>
+
+        <!-- Categoria 2 -->
+        <div class="habilidade-categoria">
+          <h3><i class="fas fa-database"></i> Banco de Dados</h3>
+          <ul>
+            <li>MySQL</li>
+            <li>Modelagem de Dados</li>
+          </ul>
+        </div>
+
+        <!-- Categoria 3 -->
+        <div class="habilidade-categoria">
+          <h3><i class="fas fa-tools"></i> Ferramentas</h3>
+          <ul>
+            <li>Git</li>
+            <li>VS Code</li>
+            <li>Figma (Básico)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé da página -->
+<footer>
+  <div class="direitos">
+    <p>Isadora Damaris © 2025 - Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<!-- Script JavaScript simples pra menu mobile -->
+<script>
+  // Pega o botão do menu e a lista de itens
+  const menuToggle = document.getElementById('menu-toggle');
+  // Abre/fecha o menu quando clica no ícone
+  const menu = document.getElementById('menu');
+  menuToggle.addEventListener('click', () => {
+    menu.classList.toggle('ativo'); 
+  });
+</script>
+
+</body>
+</html>

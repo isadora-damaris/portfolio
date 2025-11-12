@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  
+  <link rel="stylesheet" href="index.css"> 
+  <link rel="shortcut icon" href="imagens/favicon_icon.png" type="image/png">
+</head>
+
+<body>
+  <!-- Cabeçalho do site -->
+  <header>
+    <nav>
+      <!-- Logo clicável -->
+      <div class="logo">
+        <a href="index.html" title="Home">
+          <img src="imagens/logo-icon.png" alt="Logo do Portfólio">
+        </a>
+      </div>
+      
+      <!-- Menu principal -->
+      <ul id="menu">
+        <li><a href="sobre-mim.html">Sobre mim</a></li>
+        <li><a href="formacao.html">Formação</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+      
+      <!-- Botão do menu mobile (aparece só no celular) -->
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Ícone hambúrguer -->
+    </nav>
+  </header>
+
+  <!-- Seção principal (capa) -->
+  <section class="capa-portfolio">
+    <div class="texto-capa">
+      <h1>Bem-vindo ao meu Portfólio!</h1> <!-- Título principal -->
+      <p>Minha jornada em código: projetos que contam minha evolução</p> <!-- Subtítulo -->
+    </div>
+    <div class="imagem-capa">
+      <img src="imagens/imagem-capa.jpg" alt="Imagem da Capa"> <!-- Imagem ilustrativa -->
+    </div>
+  </section>
+
+  <!-- Seção "Sobre mim" -->
+  <section class="caixa-preta">
+    <div class="sobre-mim">
+      <!-- Minha foto -->
+      <img src="imagens/minha-foto.jpg" alt="Minha foto">
+      
+      <!-- Texto sobre mim -->
+      <div class="texto-sobre">
+        <h2>Prazer, me chamo <span class="destaque">Isadora</span> !</h2> <!-- Título com nome destacado -->
+        <p>Estudante de ADS mergulhando no mundo da programação e apaixonada por transformar ideias em código. Estou vivendo uma etapa por vez e me esforçando para colocar tudo em prática através de projetos. A cada linha de código, descubro um pouco mais desse universo incrível!</p> <!-- Descrição -->
+        <a href="sobre-mim.html">Saiba mais sobre mim</a> <!-- Link para página sobre mim -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="direitos">
+      <p>Isadora Damaris © 2025 - Todos os direitos reservados</p> 
+    </div>
+  </footer>
+
+  <!-- JavaScript para o menu mobile -->
+  <script>
+    // Pega o botão do menu e a lista de itens
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.querySelector('nav ul');
+
+    // Abre/fecha o menu quando clica no ícone
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('ativo');
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formação</title>
+    <link rel="stylesheet" href="formacao.css" />
+    <link rel="shortcut icon" href="imagens/favicon_icon.png" type="image/png" />
+</head>
+
+<body>
+    <!-- Cabeçalho do site -->
+    <header>
+        <nav>
+            <!-- Logo clicável -->
+            <div class="logo">
+                <a href="index.html" title="Home">
+                    <img src="imagens/logo-icon.png" alt="Logo do Portfólio" />
+                </a>
+            </div>
+
+            <!-- Menu principal -->
+            <ul id="menu">
+                <li><a href="sobre-mim.html">Sobre mim</a></li>
+                <li><a href="formacao.html">Formação</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+
+            <!-- Botão do menu mobile (aparece só no celular) -->
+            <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Ícone hambúrguer -->
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal da página -->
+    <main class="content-wrapper">
+        <section class="formacao-section">
+            <div class="formacao-container">
+                <!-- Cabeçalho da seção -->
+                <div class="formacao-header">
+                    <h2>Esses são os meus conhecimentos e habilidades adquiridos até o momento</h2>
+                </div>
+                
+                <!-- Lista de formações -->
+                <div class="formacao-content">
+                    <!-- Cada "linha" representa um item de formação -->
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">Análise e Desenvolvimento de Sistemas</div>
+                        <div class="formacao-texto">UNINTER — Desde novembro de 2024. Onde tudo começou: a base da minha jornada no mundo da lógica, código e desenvolvimento.</div>
+                    </div>
+
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">HTML & CSS</div>
+                        <div class="formacao-texto">Aprofundando os fundamentos do front-end e colocando ideias em prática através de código real e visual.</div>
+                    </div>
+                    
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">Linux (Ubuntu)</div>
+                        <div class="formacao-texto">Uso diário do sistema, com foco em comandos no terminal e preparação para certificação. Aprendizado constante e prático.</div>
+                    </div>
+
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">Python</div>
+                        <div class="formacao-texto">Explorando lógica, estruturas e cálculos com uma linguagem versátil. Curiosa e aberta a novos desafios e projetos.</div>
+                    </div>
+
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">Banco de Dados</div>
+                        <div class="formacao-texto">Conhecimento básico em SQL e manipulação de dados, com foco em criação, consulta e manutenção de bancos relacionais.</div>
+                    </div>
+
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">Ferramentas e Linguagens</div>
+                        <div class="formacao-texto">HTML, CSS, Python (nível iniciante), Git e GitHub aplicados nos meus estudos e projetos pessoais.</div>
+                    </div>
+
+                    <div class="formacao-linha">
+                        <div class="formacao-titulo">Idiomas</div>
+                        <div class="formacao-texto">Inglês intermediário-avançado: confortável com leitura de documentações, vídeos técnicos e conteúdos internacionais.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer>
+        <div class="direitos">
+            <p>Isadora Damaris © 2025 - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Script para o menu mobile -->
+    <script>
+        // Pega o botão do menu e a lista de itens
+        const menuToggle = document.getElementById('menu-toggle');
+        const menu = document.querySelector('nav ul');
+
+        // Abre/fecha o menu quando clica no ícone
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('ativo');
+        });
+    </script>
+</body>
+</html>

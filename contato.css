@@ -1,0 +1,248 @@
+@charset "UTF-8";
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* faz padding e border serem incluídos no tamanho total */
+}
+
+/* Carregando fontes personalizadas */
+@font-face {
+  font-family: 'Ganesha';
+  src: url('fontes/Ganesha.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Quidity';
+  src: url('fontes/Quidity.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'MAREGY';
+  src: url('fontes/MAREGY.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'APOLLO';
+  src: url('fontes/APOLLO.otf') format('opentype');
+}
+
+/* Estilos base do corpo do documento */
+body {
+  font-family: 'APOLLO', sans-serif;
+  background-color: rgb(247, 241, 225);
+  color: #333333; 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* layout em coluna */
+}
+
+/* ==================== */
+/* ESTILOS DO MENU */
+/* ==================== */
+nav {
+  background-color: #fff;
+  border-bottom: 1px solid rgb(251, 246, 240); 
+  padding: 20px 40px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; 
+  position: relative;
+}
+
+.logo img {
+  height: 60px; /* altura do logo */
+  width: auto; /* mantém proporção original */
+}
+
+/* Lista de itens do menu */
+.menu {
+  display: flex;
+  list-style: none; /* remove marcadores */
+  gap: 30px;
+  transition: max-height 0.3s ease; /* animação suave para mobile */
+  overflow: hidden;
+  max-height: 100px; 
+  justify-content: flex-end;
+}
+
+.menu li a {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #333333; 
+  text-decoration: none; 
+  transition: color 0.3s ease;
+}
+
+.menu li a:hover {
+  color: #27835b; 
+  text-shadow: 0 0 3px #99d5bc; 
+}
+
+/* Botão do menu hamburguer (mobile) */
+.menu-toggle {
+  display: none; 
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer; 
+  margin-left: auto; 
+}
+
+/* Estilos para telas pequenas (mobile) */
+@media (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+    width: 100%;
+    order: 3; /* muda ordem no flexbox */
+    max-height: 0; /* esconde o menu */
+    padding: 0;
+    overflow: hidden;
+    text-align: right; 
+  }
+
+  /* Classe ativada pelo JavaScript quando menu está aberto */
+  .menu.ativo {
+    max-height: 500px; /* mostra o menu */
+    padding: 10px 0; 
+  }
+
+  .menu-toggle {
+    display: flex; /* mostra o botão hamburguer */
+    order: 2; /* posiciona antes do menu */
+  }
+
+  nav {
+    justify-content: flex-start; 
+  }
+}
+
+/* ==================== */
+/* SEÇÃO DE CONTATO */
+/* ==================== */
+main.contato {
+  width: 100%;
+  padding: 48px 24px; 
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  position: relative;
+  z-index: 1; /* garante que fique acima de possíveis elementos */
+}
+
+.contato h1 {
+  font-family: 'MAREGY';
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 32px; 
+  color: #333333;
+}
+
+/* Formulário de contato */
+.form-contato {
+  background: rgba(255, 255, 255, 0.9); 
+  padding: 32px; 
+  border-radius: 8px; 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 48px auto; 
+  color: #333333;
+}
+
+/* Grupos de campos do formulário */
+.grupo-form {
+  margin-bottom: 24px; 
+}
+
+.grupo-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600; 
+  font-family: 'Times New Roman', Times, serif;
+  color: #333333;
+}
+
+/* Campos de entrada */
+.grupo-form input,
+.grupo-form textarea {
+  width: 100%;
+  padding: 12px; 
+  border: 1px solid #ccc; 
+  border-radius: 4px; 
+  font-size: 16px;
+  color: #333333;
+  background-color: #fff; 
+}
+
+/* Área de texto específica */
+textarea {
+  font-family: 'Times New Roman', Times, serif;
+  min-height: 150px; 
+  resize: vertical; /* permite redimensionar apenas verticalmente */
+}
+
+/* Botão de enviar */
+.btn-enviar {
+  font-family: 'Times New Roman', Times, serif;
+  background: #2f7d5b; 
+  color: #fff; 
+  border: none;
+  padding: 12px 24px; 
+  font-size: 16px;
+  border-radius: 50px;
+  cursor: pointer; 
+  font-weight: 600; 
+  transition: background 0.3s ease; 
+}
+
+.btn-enviar:hover {
+  background: #256648; 
+}
+
+/* Informações de contato */
+.info-contato {
+  font-family: 'MAREGY';
+  text-align: center;
+  margin-top: 80px; 
+  color: #333333;
+}
+
+/* Redes sociais */
+.redes-sociais {
+  display: flex;
+  gap: 20px; 
+  justify-content: center; 
+  margin-top: 24px; 
+}
+
+/* Ícones das redes sociais */
+.icone-rede {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s; /* animação suave ao passar mouse */
+}
+
+.icone-rede:hover {
+  transform: scale(1.1); 
+  opacity: 0.9; /* leve transparência */
+}
+
+/* ==================== */
+/* RODAPÉ */
+/* ==================== */
+footer {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #222; 
+  color: #eee;
+  text-align: center;
+  padding: 15px 0; 
+  width: 100%;
+  box-sizing: border-box; 
+  font-size: 14px;
+}

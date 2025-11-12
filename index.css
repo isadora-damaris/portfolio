@@ -1,0 +1,332 @@
+@charset "UTF-8";
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* faz padding e border serem incluídos no tamanho total */
+}
+
+/* Fontes personalizadas */
+@font-face {
+  font-family: 'Ganesha';
+  src: url('fontes/Ganesha.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Quidity';
+  src: url('fontes/Quidity.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'MAREGY';
+  src: url('fontes/MAREGY.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'APOLLO';
+  src: url('fontes/APOLLO.otf') format('opentype');
+}
+
+/* Estrutura base da página */
+html, body {
+  height: 100%; /* ocupa 100% da altura da tela */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column; /* organiza os elementos em coluna */
+  min-height: 100vh; /* viewport height - altura mínima da tela */
+  background-color: #f9f5ed;
+  font-family: 'APOLLO', sans-serif;
+  color: #333;
+}
+
+/* Container principal que vai crescer e empurrar o footer pra baixo */
+.content-wrapper {
+  flex: 1; /* ocupa o espaço disponível */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== */
+/* ESTILOS DO MENU */
+/* ==================== */
+nav {
+  background-color: #fff;
+  border-bottom: 1px solid rgb(251, 246, 240);
+  padding: 0px 40px;
+  display: flex;
+  justify-content: space-between; /* espaça os itens */
+  align-items: center;
+  flex-wrap: wrap; /* permite quebrar linha em telas pequenas */
+  position: relative;
+}
+
+.logo img {
+  height: 50px;
+  width: auto; /* mantém proporção original */
+}
+
+/* Lista de itens do menu */
+nav ul {
+  list-style: none; /* remove bolinhas da lista */
+  display: flex;
+  gap: 30px; /* espaçamento entre itens */
+  margin: 0;
+  padding: 0;
+  transition: max-height 0.3s ease; /* animação suave pro menu mobile */
+  overflow: hidden;
+  max-height: 100px;
+  width: 100%;
+  justify-content: flex-end; /* alinha itens à direita */
+}
+
+nav ul li a {
+  font-family: 'Times New Roman', Times, serif;
+  text-decoration: none; /* remove sublinhado */
+  color: #333;
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.3s ease; /* transição suave de cor */
+}
+
+nav ul li a:hover {
+  color: rgb(39, 129, 91);
+  text-shadow: 0 0 3px rgb(153, 213, 188); /* sombra sutil no hover */
+}
+
+/* Botão do menu hamburguer (só aparece em mobile) */
+.menu-toggle {
+  display: none; /* escondido por padrão */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer; /* vira mãozinha ao passar mouse */
+  margin-left: auto; /* empurra pra direita */
+}
+
+/* Estilos para telas maiores (desktop) */
+@media (min-width: 769px) {
+  nav ul {
+    width: auto;
+    align-items: center;
+    max-height: none; /* remove limite de altura */
+  }
+
+  nav ul li a {
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+}
+
+/* Estilos para telas menores (mobile) */
+@media (max-width: 768px) {
+  nav {
+    justify-content: flex-start;
+  }
+
+  .menu-toggle {
+    display: flex; /* mostra o botão hamburguer */
+    order: 2; /* muda ordem no flexbox */
+    margin-left: auto;
+  }
+
+  nav ul {
+    order: 3; /* coloca o menu depois do botão */
+    flex-direction: column; /* itens em coluna */
+    gap: 10px;
+    max-height: 0; /* esconde o menu */
+    padding: 0;
+    overflow: hidden;
+    width: 100%;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  /* Classe que é adicionada com JavaScript quando menu está aberto */
+  nav ul.ativo {
+    max-height: 500px; /* mostra o menu */
+    padding: 10px 0;
+  }
+}
+/* ==================== */
+/* SEÇÃO HERO/CAPA DO PORTFÓLIO*/
+/* ==================== */
+.capa-portfolio {
+  height: 900px;
+  display: flex;
+  background-color: rgb(251, 246, 240);
+  color: rgb(24, 24, 24);
+  padding: 0;
+  flex-wrap: wrap; /* permite quebrar em coluna em mobile */
+}
+
+/* Parte do texto da capa */
+.texto-capa {
+  flex: 1; /* ocupa metade do espaço */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centraliza verticalmente */
+  padding-left: 80px;
+  padding-right: 20px;
+}
+
+.texto-capa h1 {
+  font-family: 'Quidity', sans-serif;
+  font-size: 35px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 2px; /* espaçamento entre letras */
+}
+
+.texto-capa p {
+  font-family: 'MAREGY', sans-serif;
+  font-size: 50px;
+  font-weight: 300;
+  max-width: 600px; /* limita largura do texto */
+}
+
+/* Parte da imagem da capa */
+.imagem-capa {
+  flex: 1; /* ocupa outra metade */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagem-capa img {
+  width: 100%;
+  height: 900px;
+  object-fit: cover; /* cobre todo o espaço mantendo proporção */
+  display: block;
+}
+
+/* Ajustes para mobile */
+@media (max-width: 768px) {
+  .capa-portfolio {
+    flex-direction: column; /* empilha em coluna */
+    height: auto; /* altura automática */
+  }
+
+  .texto-capa {
+    width: 100%;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .imagem-capa {
+    width: 100%;
+    height: 360px; /* altura fixa menor */
+  }
+
+  .imagem-capa img {
+    height: 100%; /* ocupa toda altura do container */
+  }
+}
+
+/* ==================== */
+/* SEÇÃO SOBRE MIM */
+/* ==================== */
+.caixa-preta {
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+  padding: 60px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* ocupa pelo menos a tela toda */
+}
+
+/* Container do conteúdo "sobre mim" */
+.sobre-mim {
+  display: flex;
+  flex-wrap: wrap; /* permite quebrar linha */
+  gap: 30px; /* espaçamento entre elementos */
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.sobre-mim img {
+  width: 320px;
+  border-radius: 10px;
+  object-fit: cover; /* cobre o espaço sem distorcer */
+  box-shadow: 0 0 10px #222; 
+}
+
+.texto-sobre {
+  max-width: 600px; /* limita largura do texto */
+}
+
+.texto-sobre h2 {
+  font-family: 'APOLLO', sans-serif;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+/* Texto com estilo especial */
+.destaque {
+  font-family: 'Quidity', sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.texto-sobre p {
+  font-family: 'APOLLO', sans-serif;
+  font-size: 18px;
+  line-height: 1.5; /* espaçamento entre linhas */
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.texto-sobre a {
+  color: rgb(153, 213, 188);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.texto-sobre a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== */
+/* RESPONSIVIDADE - Ajustes para mobile */
+/* ==================== */
+@media (max-width: 768px) {
+  .caixa-preta {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .sobre-mim {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sobre-mim img {
+    width: 250px;
+    margin-bottom: 20px;
+  }
+}
+
+/* ==================== */
+/* RODAPÉ */
+/* ==================== */
+footer {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #222;
+  color: #eee;
+  text-align: center;
+  padding: 15px 0;
+  width: 100%;
+  box-sizing: border-box; /* inclui padding no cálculo do width */
+  font-size: 14px;
+}

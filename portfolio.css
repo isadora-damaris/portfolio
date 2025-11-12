@@ -1,0 +1,375 @@
+@charset "UTF-8";
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* faz padding e border serem incluídos no tamanho total */
+}
+
+/* Carregando fontes personalizadas */
+@font-face {
+  font-family: 'Ganesha';
+  src: url('fontes/Ganesha.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Quidity';
+  src: url('fontes/Quidity.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'MAREGY';
+  src: url('fontes/MAREGY.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'APOLLO';
+  src: url('fontes/APOLLO.otf') format('opentype');
+}
+
+/* Estrutura base da página */
+html, body {
+  height: 100%; /* ocupa 100% da altura da tela */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column; /* organiza os elementos em coluna */
+  min-height: 100vh; /* viewport height - altura mínima da tela */
+  background-color: rgb(247, 241, 225);
+  font-family: 'APOLLO', sans-serif;
+  color: #333;
+}
+
+.content-wrapper {
+  flex: 1; /* ocupa o espaço disponível */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== */
+/* ESTILOS DO MENU */
+/* ==================== */
+nav {
+  background-color: #fff;
+  border-bottom: 1px solid rgb(251, 246, 240);
+  padding: 20px 40px; 
+  display: flex;
+  justify-content: space-between; /* espaça os itens */
+  align-items: center;
+  flex-wrap: wrap; /* permite quebrar linha em telas pequenas */
+  position: relative;
+}
+
+.logo img {
+  height: 60px; /* altura aumentada do logo */
+  width: auto; /* mantém proporção original */
+}
+
+/* Lista de itens do menu */
+nav ul {
+  list-style: none; /* remove bolinhas da lista */
+  display: flex;
+  gap: 30px; /* espaçamento entre itens */
+  margin: 0;
+  padding: 0;
+  transition: max-height 0.3s ease; /* animação suave pro menu mobile */
+  overflow: hidden;
+  max-height: 100px;
+  width: 100%;
+  justify-content: flex-end; /* alinha itens à direita */
+}
+
+nav ul li a {
+  font-family: 'Times New Roman', Times, serif;
+  text-decoration: none; /* remove sublinhado */
+  color: #333;
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.3s ease; /* transição suave de cor */
+}
+
+nav ul li a:hover {
+  color: rgb(39, 129, 91);
+  text-shadow: 0 0 3px rgb(153, 213, 188); 
+}
+
+/* Botão do menu hamburguer (só aparece em mobile) */
+.menu-toggle {
+  display: none; /* escondido por padrão */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer; /* vira mãozinha ao passar mouse */
+  margin-left: auto; /* empurra pra direita */
+}
+
+/* Estilos para telas maiores (desktop) */
+@media (min-width: 769px) {
+  nav ul {
+    width: auto;
+    align-items: center;
+    max-height: none; /* remove limite de altura */
+  }
+
+  nav ul li a {
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+}
+
+/* Estilos para telas menores (mobile) */
+@media (max-width: 768px) {
+  nav {
+    justify-content: flex-start;
+  }
+
+  .menu-toggle {
+    display: flex; /* mostra o botão hamburguer */
+    order: 2; /* muda ordem no flexbox */
+    margin-left: auto;
+  }
+
+  nav ul {
+    order: 3; /* coloca o menu depois do botão */
+    flex-direction: column; /* itens em coluna */
+    gap: 10px;
+    max-height: 0; /* esconde o menu */
+    padding: 0;
+    overflow: hidden;
+    width: 100%;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  /* Classe que é adicionada com JavaScript quando menu está aberto */
+  nav ul.ativo {
+    max-height: 500px; /* mostra o menu */
+    padding: 10px 0;
+  }
+}
+
+/* ==================== */
+/* ESTRUTURA PRINCIPAL */
+/* ==================== */
+.conteudo-principal {
+  padding-top: 80px; /* espaço para o menu fixo */
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px; /* largura máxima do conteúdo */
+  margin: 0 auto;
+  padding: 0 20px; 
+}
+
+/* ==================== */
+/* SEÇÃO DE TÍTULO */
+/* ==================== */
+.secao-titulo {
+  text-align: center;
+  margin-bottom: 50px; 
+  padding: 0 20px; 
+}
+
+.secao-titulo h2 {
+  font-family: 'MAREGY', serif;
+  font-size: 40px;
+  color: #060a0e; 
+  margin-bottom: 15px; 
+}
+
+.secao-descricao {
+  font-size: 18px;
+  color: #545555; 
+  max-width: 700px; 
+  margin: 0 auto; 
+  line-height: 1.6; 
+}
+
+/* ==================== */
+/* SEÇÃO DE PROJETOS */
+/* ==================== */
+.projetos {
+  padding: 80px 0; 
+}
+
+/* Grid de projetos responsivo */
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* colunas que se ajustam */
+  gap: 30px; /* espaçamento entre cards */
+}
+
+.projeto-link {
+  text-decoration: none; /* remove sublinhado */
+  color: inherit; /* mantém a cor do texto original */
+  display: block;
+  height: 100%;
+}
+
+/* Card de projeto individual */
+.projeto-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden; /* esconde conteúdo que ultrapassa */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* animações suaves */
+}
+
+/* Efeito ao passar o mouse */
+.projeto-card:hover {
+  transform: translateY(-5px); /* levanta levemente */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+/* Imagem do projeto */
+.projeto-imagem img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee; /* linha divisória */
+}
+
+/* Informações do projeto */
+.projeto-info {
+  padding: 25px; 
+}
+
+.projeto-info h3 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 24px;
+  color: #0e1318;
+  margin-bottom: 12px; 
+}
+
+.projeto-info p {
+  font-family: 'Times New Roman', Times, serif;
+  color: #7f8c8d; 
+  line-height: 1.6; 
+  margin-bottom: 20px; 
+}
+
+/* Tags/etiquetas de tecnologias */
+.projeto-detalhes {
+  display: flex;
+  gap: 15px; 
+  flex-wrap: wrap; /* quebra linha se necessário */
+}
+
+.detalhe-item {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #f1f5f9; 
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #4a6fa5;
+  display: flex;
+  align-items: center;
+  gap: 5px; 
+}
+
+/* ==================== */
+/* SEÇÃO DE HABILIDADES */
+/* ==================== */
+.habilidades {
+  padding: 80px 0; 
+  background-color: white; 
+}
+
+.habilidades .secao-titulo h2 {
+  font-family: 'MAREGY', serif;
+  font-size: 40px;
+  color: #070a0e; 
+  margin-bottom: 15px; 
+}
+
+/* Grid de habilidades responsivo */
+.habilidades-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* colunas ajustáveis */
+  gap: 20px; 
+  max-width: 1000px; 
+  margin: 0 auto;
+}
+
+/* Cada categoria de habilidades */
+.habilidade-categoria {
+  background: white;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+}
+
+.habilidade-categoria h3 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 19px;
+  color: #545555;
+  margin-bottom: 15px; 
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+/* Lista de habilidades */
+.habilidade-categoria ul {
+  list-style: none; /* remove marcadores padrão */
+  padding-left: 10px; 
+}
+
+.habilidade-categoria li {
+  font-family: 'Times New Roman', Times, serif;
+  padding: 8px 0;
+  color: #555;
+  position: relative;
+  padding-left: 25px; 
+}
+
+/* Marcador personalizado (bolinha verde) */
+.habilidade-categoria li::before {
+  content: "•";
+  color: #28a745; /* verde */
+  font-size: 24px;
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%); /* centraliza verticalmente */
+}
+
+/* ==================== */
+/* RESPONSIVIDADE */
+/* ==================== */
+@media (max-width: 768px) {
+  .secao-titulo h2 {
+    font-size: 32px; /* tamanho menor em mobile */
+  }
+  
+  /* Muda grid para uma coluna em telas pequenas */
+  .projetos-grid, .habilidades-lista {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Reduz espaçamento vertical */
+  .projetos, .habilidades {
+    padding: 60px 0;
+  }
+}
+
+/* ==================== */
+/* RODAPÉ */
+/* ==================== */
+footer {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #222; 
+  color: #eee; 
+  text-align: center;
+  padding: 15px 0;
+  width: 100%;
+  box-sizing: border-box; 
+  font-size: 14px;
+}
